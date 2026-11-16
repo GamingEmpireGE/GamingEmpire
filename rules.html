@@ -3,178 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Server Rules &amp; Guidelines | Gaming Empire Community</title>
+<title>Rules | Gaming Empire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #14122b;
-    --panel: #1e1b3a;
-    --line: #35305f;
-    --text: #ecebf7;
-    --muted: #aaa6cc;
-    --gold: #e8b84a;
-    --head: "Chakra Petch", "Trebuchet MS", sans-serif;
-    --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    --bg: #090c18;
+    --panel: #111628;
+    --line: #1d2340;
+    --card-line: #272d4d;
+    --text: #f5f1e6;
+    --muted: #8b91b3;
+    --gold: #c9a54a;
+    --gold-dim: #a8863c;
+    --serif: "Cinzel", Georgia, serif;
+    --sans: "Space Grotesk", "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "Space Mono", Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body {
-    margin: 0;
-    color: var(--text);
-    font: 400 1.0625rem/1.65 var(--body);
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { margin: 0; color: var(--text); font: 400 1rem/1.65 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header: same links as the main site, pointing back to index.html */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(9, 12, 24, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
   }
-  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
-  h1, h2, h3 { font-family: var(--head); line-height: 1.2; margin: 0; }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; }
-  .welcome { color: var(--gold); font: 500 1.25rem var(--head); margin: 1rem 0 0.75rem; }
-  .intro { color: var(--muted); margin: 0 0 1.5rem; }
+  .bar {
+    max-width: 75rem; margin: 0 auto; padding: 0.85rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .logo { font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .logo span { color: var(--gold); margin-right: 0.5rem; }
+  nav { display: flex; gap: 2rem; }
+  nav a { color: var(--muted); font-size: 0.95rem; }
+  nav a:hover, nav a[aria-current] { color: var(--text); }
+  .join {
+    background: var(--gold); color: #1a1405; font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.04em; text-transform: uppercase; padding: 0.7rem 1.25rem; border-radius: 2px;
+  }
+  .join:hover { background: #d9b75c; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* Hero */
+  .hero {
+    text-align: center; padding: 3.5rem 1.5rem 3rem;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201, 165, 74, 0.09), transparent 65%);
+  }
+  .tag {
+    display: inline-block; font: 400 0.75rem var(--mono); letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold-dim);
+    border: 1px solid var(--card-line); padding: 0.5rem 1.1rem; margin-bottom: 1.5rem;
+  }
+  h1 { font: 500 clamp(2rem, 5vw, 3.1rem)/1.15 var(--serif); margin: 0 0 1rem; }
+  .welcome { font: 500 1.15rem var(--serif); color: var(--gold); margin: 0 0 1rem; }
+  .intro { max-width: 40rem; margin: 0 auto; color: var(--muted); }
   .age {
-    background: var(--panel);
-    border-left: 4px solid var(--gold);
-    padding: 0.85rem 1.1rem;
-    margin: 0 0 3rem;
-    font-weight: 600;
+    display: inline-block; margin-top: 1.75rem; padding: 0.6rem 1.25rem;
+    border: 1px solid var(--gold-dim); color: var(--gold); font-weight: 700;
   }
-  ol.rules { list-style: none; margin: 0; padding: 0; }
-  ol.rules > li {
-    display: grid;
-    grid-template-columns: 2.75rem 1fr;
-    gap: 0 0.5rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--line);
+
+  /* Rule cards */
+  .wrap { max-width: 69.5rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--card-line); background: var(--panel);
   }
-  ol.rules > li::before {
-    content: counter(rule);
-    counter-increment: rule;
-    font: 700 1.5rem/1.2 var(--head);
-    color: var(--gold);
-  }
-  ol.rules { counter-reset: rule; }
-  h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.6rem; }
-  .rule-body p { margin: 0 0 0.85rem; }
-  .rule-body p:last-child { margin-bottom: 0; }
+  .card { padding: 2.25rem; border-right: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
+  .card:nth-child(2n) { border-right: 0; }
+  .card:nth-last-child(-n+2) { border-bottom: 0; }
+  .label { font: 400 0.8rem var(--mono); letter-spacing: 0.15em; color: var(--gold-dim); text-transform: uppercase; margin-bottom: 1.25rem; }
+  h2 { font: 700 1.3rem/1.25 var(--serif); margin: 0 0 0.9rem; }
+  .card p { margin: 0 0 0.8rem; color: var(--muted); }
+  .card p:last-child { margin-bottom: 0; }
   .ch {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 0 0.4rem;
-    white-space: nowrap;
+    color: var(--text); background: var(--bg); border: 1px solid var(--card-line);
+    padding: 0 0.4rem; border-radius: 3px; white-space: nowrap;
   }
-  .warn { color: var(--gold); font-weight: 600; }
-  .vibes { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; }
-  .vibes h2 { color: var(--gold); }
-  .staff { border-top: 1px solid var(--line); padding-top: 2rem; display: grid; gap: 1.75rem; }
-  h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .card .warn { color: var(--gold); font-weight: 700; }
+
+  /* Vibes + staff */
+  .vibes { text-align: center; padding: 3.5rem 0 2.5rem; }
+  .vibes h2 { color: var(--gold); font-size: 1.5rem; }
+  .vibes p { color: var(--muted); margin: 0; }
+  .staff { display: grid; grid-template-columns: 1fr 2fr; gap: 0; border: 1px solid var(--card-line); background: var(--panel); }
+  .staff > div { padding: 2rem 2.25rem; }
+  .staff > div:first-child { border-right: 1px solid var(--card-line); }
+  .staff h3 { font: 700 1.1rem var(--serif); margin: 0 0 1rem; }
   .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .names li {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.2rem 0.85rem;
-    font-size: 0.975rem;
-  }
-  @media (max-width: 30rem) {
-    ol.rules > li { grid-template-columns: 2rem 1fr; }
+  .names li { border: 1px solid var(--card-line); background: var(--bg); padding: 0.2rem 0.8rem; font-size: 0.95rem; }
+
+  @media (max-width: 52rem) {
+    .bar { flex-wrap: wrap; }
+    nav { order: 3; width: 100%; gap: 1.25rem; overflow-x: auto; padding-bottom: 0.2rem; }
+    .grid, .staff { grid-template-columns: 1fr; }
+    .card, .card:nth-child(2n) { border-right: 0; border-bottom: 1px solid var(--card-line); }
+    .card:last-child { border-bottom: 0; }
+    .card:nth-last-child(2) { border-bottom: 1px solid var(--card-line); }
+    .staff > div:first-child { border-right: 0; border-bottom: 1px solid var(--card-line); }
+    .card { padding: 1.75rem 1.5rem; }
   }
 </style>
 </head>
 <body>
-<main>
-  <h1>Server Rules &amp; Guidelines</h1>
-  <p class="welcome">Welcome to Gaming Empire Community!</p>
-  <p class="intro">To keep this server a safe, enjoyable, and welcoming environment for everyone, all members are expected to follow the rules below. Failure to do so may result in a warning, mute, kick, or ban, depending on the severity of the situation.</p>
-  <p class="age">This is strictly an 18+ server.</p>
 
-  <ol class="rules">
-    <li>
-      <div class="rule-body">
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><span>♛</span>GAMING EMPIRE</a>
+    <nav aria-label="Main">
+      <a href="index.html#perks">Perks</a>
+      <a href="index.html#games">Games</a>
+      <a href="index.html#ranks">Ranks</a>
+      <a href="index.html#events">Events</a>
+      <a href="index.html#winners">Winners</a>
+      <a href="rules.html" aria-current="page">Rules</a>
+    </nav>
+    <a class="join" href="index.html">Join now</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="tag">Server Rules</div>
+    <h1>Server Rules &amp; Guidelines</h1>
+    <p class="welcome">Welcome to Gaming Empire Community!</p>
+    <p class="intro">To keep this server a safe, enjoyable, and welcoming environment for everyone, all members are expected to follow the rules below. Failure to do so may result in a warning, mute, kick, or ban, depending on the severity of the situation.</p>
+    <p class="age">This is strictly an 18+ server.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="grid">
+      <article class="card">
+        <div class="label">Rule / 01</div>
         <h2>Be Respectful and Civil</h2>
         <p>Treat all members with respect, regardless of their skill level, opinions, or choice of games. Toxicity, bullying, harassment, and personal attacks will not be tolerated. Respect everyone's choices, boundaries, and privacy just as you would expect others to respect yours.</p>
-      </div>
-    </li>
-    <li>
-      <div class="rule-body">
+      </article>
+
+      <article class="card">
+        <div class="label">Rule / 02</div>
         <h2>No Spamming or Unauthorized Advertising</h2>
         <p>Keep messages, excessive tagging, and CAPS LOCK to a reasonable level. Spamming or flooding channels is not permitted.</p>
         <p>Advertising other Discord servers, products, or services requires staff permission. Create a ticket in <span class="ch">🎟️support-ticket</span> to see if your allowed. However, you're welcome to promote your own content, streams, and social media in <span class="ch">👾promote</span>.</p>
-      </div>
-    </li>
-    <li>
-      <div class="rule-body">
+      </article>
+
+      <article class="card">
+        <div class="label">Rule / 03</div>
         <h2>Keep Content Appropriate</h2>
         <p>Keep general server channels SFW (Safe For Work). Sexually explicit content, excessively graphic material, and malicious or harmful links are strictly prohibited in general channels.</p>
         <p>If you wish to access NSFW content, you must obtain the appropriate NSFW role through <span class="ch">❌pick-ya-roles</span> and use the designated NSFW channels. All content must still comply with Discord's Terms of Service and server guidelines.</p>
-      </div>
-    </li>
-    <li>
-      <div class="rule-body">
+      </article>
+
+      <article class="card">
+        <div class="label">Rule / 04</div>
         <h2>No Cheats, Hacks, or Exploits</h2>
         <p>Cheating, hacking, exploiting, or using unfair third-party advantages in games is not tolerated within our community. Nobody enjoys playing alongside or against cheaters, so leave the unfair advantages out of Gaming Empire.</p>
         <p class="warn">Violations of this rule may result in an immediate permanent ban.</p>
-      </div>
-    </li>
-    <li>
-      <div class="rule-body">
+      </article>
+
+      <article class="card">
+        <div class="label">Rule / 05</div>
         <h2>Banter Between Members</h2>
         <p>Banter between members is allowed, but please keep it to a reasonable and respectful level. Not everyone is comfortable with the way certain people use banter, so be mindful of how your comments or jokes may come across.</p>
         <p>If you don't wish to participate in banter, simply speak up and let the other person know. Likewise, if you're going to joke around with someone, be prepared for the possibility of receiving similar comments in return. If you can't take the banter yourself, it's best to hold back and avoid making jokes or comments towards others that you wouldn't want directed at you.</p>
         <p>Remember: Banter is all fun and games as long as everyone involved is comfortable with it. Respect people's boundaries and know when to stop.</p>
-      </div>
-    </li>
-    <li>
-      <div class="rule-body">
+      </article>
+
+      <article class="card">
+        <div class="label">Rule / 06</div>
         <h2>No Harassment or Unwanted DMs</h2>
         <p>Respect other members' personal space and boundaries. Do not repeatedly message, spam, or contact someone who has made it clear they do not wish to be contacted. If someone asks you to stop, respect their wishes.</p>
-      </div>
-    </li>
-    <li>
-      <div class="rule-body">
+      </article>
+
+      <article class="card">
+        <div class="label">Rule / 07</div>
         <h2>Respect Staff Decisions</h2>
         <p>Staff members are here to help maintain a fair and enjoyable environment for everyone. Follow staff instructions and respect their decisions. If you disagree with a decision, raise your concerns respectfully through the <span class="ch">🎟️support-ticket</span> channel rather than arguing or causing disruption in public chats.</p>
-      </div>
-    </li>
-    <li>
-      <div class="rule-body">
+      </article>
+
+      <article class="card">
+        <div class="label">Rule / 08</div>
         <h2>No Drama or Public Callouts</h2>
         <p>Please keep this out of the server.</p>
+      </article>
+    </div>
+
+    <section class="vibes">
+      <h2>We Only Want &amp; Give Good Vibes.</h2>
+      <p>Dont @Everyone, you can use @Role to an extent, just don't abuse it.</p>
+    </section>
+
+    <section class="staff">
+      <div>
+        <h3>Server Admins</h3>
+        <ul class="names">
+          <li>NKMaaate</li>
+          <li>SaltyCarrots</li>
+          <li>mrmaaatexd</li>
+        </ul>
       </div>
-    </li>
-  </ol>
-
-  <section class="vibes">
-    <h2>We Only Want &amp; Give Good Vibes.</h2>
-    <p>Dont @Everyone, you can use @Role to an extent, just don't abuse it.</p>
-  </section>
-
-  <section class="staff">
-    <div>
-      <h3>Server Admins</h3>
-      <ul class="names">
-        <li>NKMaaate</li>
-        <li>SaltyCarrots</li>
-        <li>mrmaaatexd</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Server Moderators</h3>
-      <ul class="names">
-        <li>RoyalRaid</li>
-        <li>Jerry Tough Knuckles</li>
-        <li>Bilko101</li>
-        <li>Gremlin</li>
-        <li>Cry</li>
-        <li>Duke</li>
-        <li>Ye</li>
-        <li>Waifu</li>
-        <li>Skele</li>
-        <li>jstchillin</li>
-        <li>sPeSHeL_k</li>
-        <li>Fayee</li>
-      </ul>
-    </div>
-  </section>
+      <div>
+        <h3>Server Moderators</h3>
+        <ul class="names">
+          <li>RoyalRaid</li>
+          <li>Jerry Tough Knuckles</li>
+          <li>Bilko101</li>
+          <li>Gremlin</li>
+          <li>Cry</li>
+          <li>Duke</li>
+          <li>Ye</li>
+          <li>Waifu</li>
+          <li>Skele</li>
+          <li>jstchillin</li>
+          <li>sPeSHeL_k</li>
+          <li>Fayee</li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </main>
+
 </body>
 </html>
